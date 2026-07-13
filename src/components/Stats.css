@@ -1,0 +1,132 @@
+.stats-section {
+  background-color: var(--white);
+  padding: 4rem 2rem;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.stat-card:last-child {
+  border-right: none;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--accent-light), rgba(197, 168, 128, 0.1));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-dark);
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.stat-card:hover .stat-icon {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+.stat-content {
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-family: var(--font-serif);
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  line-height: 1;
+}
+
+.stat-suffix {
+  font-size: 1.2rem;
+  color: var(--accent-dark);
+  margin-left: 2px;
+}
+
+.stat-card p {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--muted-light);
+}
+
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .stat-card:nth-child(2) {
+    border-right: none;
+  }
+  .stat-card:nth-child(1),
+  .stat-card:nth-child(2) {
+    border-bottom: 1px solid var(--border-light);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-section {
+    padding: 3rem 1.25rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .stat-card {
+    padding: 1.5rem 1rem;
+  }
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 0.95rem;
+  }
+  .stat-card h3 {
+    font-size: 1.3rem;
+  }
+  .stat-card p {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-card {
+    flex-direction: row;
+    gap: 1rem;
+    text-align: left;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.2rem;
+  }
+  .stat-card:last-child {
+    border-bottom: none;
+  }
+}
